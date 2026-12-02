@@ -248,7 +248,8 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
   @media (max-width: 40rem) {
     .block {
       grid-template-columns: 1fr;
-      gap: var(--space-xs);
+      /* At least the rule-to-heading space above (padding-block + h2 padding-top). */
+      gap: calc(var(--space-m) + 0.25rem);
     }
   }
   .block > h2 {
@@ -258,9 +259,6 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
   }
   .content {
     min-width: 0;
-  }
-  .summary {
-    max-width: var(--measure);
   }
   .highlights {
     margin-top: var(--space-s);

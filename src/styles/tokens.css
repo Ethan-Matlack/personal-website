@@ -45,7 +45,6 @@
   --space-2xl: clamp(4rem, 3rem + 5vw, 7rem);
 
   /* Layout */
-  --measure: 68ch;
   --wide: 70rem;
   --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.5rem);
   --radius: 4px;

@@ -86,10 +86,6 @@ a:hover {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.prose-width {
-  max-width: var(--measure);
-}
-
 /* Small mono label: dates, tags, section indexes */
 .label {
   font-family: var(--font-code);
@@ -180,9 +176,6 @@ a:hover {
 }
 
 /* ---------- Long-form content (markdown bodies) ---------- */
-.prose {
-  max-width: var(--measure);
-}
 .prose > * + * {
   margin-top: 1em;
 }

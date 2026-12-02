@@ -127,11 +127,12 @@ const hostname = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   .back:hover {
     color: var(--accent);
   }
-  /* One column bounds everything on the page (header, cover, body, back links).
+  /* One column bounds everything on the page (header, cover, body, back links),
+     kept to a comfortable reading width for the body text next to the cover image.
      Set at body font size because ch scales with font size: the larger summary
      text wraps at the same width as the body and the spec rules. */
   .column {
-    max-width: var(--measure);
+    max-width: 68ch;
   }
   .head {
     padding-block: var(--space-l) var(--space-m);
