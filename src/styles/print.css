@@ -66,10 +66,32 @@ a {
 .resume .top {
   padding-block: 0 8pt !important;
   align-items: flex-start !important;
+  flex-wrap: nowrap !important;
 }
 .resume .contact {
   margin-top: 4pt !important;
   gap: 0 10pt !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+}
+.resume .contact li,
+.resume .contact a {
+  flex: none !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+}
+.resume .top .id {
+  flex: none !important;
+}
+/* Location sits top-right, across from the name and headline. */
+.resume .print-location {
+  display: block !important;
+  margin: 0;
+  padding-top: 9pt;
+  font-size: 10pt;
+  text-align: right;
+  color: #333 !important;
+  white-space: nowrap;
 }
 .resume .block {
   grid-template-columns: 1.15in 1fr !important;
@@ -154,7 +176,7 @@ a {
   padding-bottom: 2pt !important;
   border-bottom: 1.25pt solid #000 !important;
 }
-.resume .content > .cred-list:first-child > .cred-row:first-child {
+.resume .content > .cred-list:first-child > .cred-row:nth-child(1 of :not(.no-print)) {
   border-top: 0 !important;
   padding-top: 0 !important;
 }
@@ -169,4 +191,27 @@ a {
 .resume .skill-group .group-head,
 .resume .skill-chips li {
   font-size: 9pt !important;
+}
+
+/* ---------- print: false ----------
+   Entries marked `print: false` in resume.yaml get .no-print (hidden above).
+   When leading items are hidden, the first *visible* one takes the first-child styling. */
+.resume .cert-group .cred-row:nth-child(1 of :not(.no-print)) {
+  border-top: 0 !important;
+}
+.resume .entry:nth-child(1 of :not(.no-print)),
+.resume .cert-group:nth-child(1 of :not(.no-print)),
+.resume .skill-group:nth-child(1 of :not(.no-print)) {
+  margin-top: 0 !important;
+}
+.resume .abridged {
+  display: block !important;
+  margin-top: 10pt;
+  padding-top: 4pt;
+  border-top: 0.75pt solid #c8c8c8;
+  font-size: 8pt;
+  font-style: italic;
+  color: #555 !important;
+  text-align: center;
+  break-inside: avoid;
 }

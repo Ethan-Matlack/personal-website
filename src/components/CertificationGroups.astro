@@ -12,7 +12,7 @@ const Heading = headingLevel;
 
 <div class="cert-groups">
   {certificationGroups().map(({ group, items }) => (
-    <div class="cert-group">
+    <div class:list={['cert-group', { 'no-print': items.every((c) => !c.print) }]}>
       <Heading class="group-head">{group}</Heading>
       <CredentialList items={items} label={group} />
     </div>

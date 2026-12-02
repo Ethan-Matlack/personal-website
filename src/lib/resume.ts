@@ -29,6 +29,7 @@ const resumeSchema = z.strictObject({
       start: monthValue,
       end: monthValue.nullable(), // null = Present
       bullets: z.array(z.string()).min(1),
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
     }),
   ),
   education: z.array(
@@ -38,6 +39,7 @@ const resumeSchema = z.strictObject({
       start: monthValue,
       end: monthValue.nullable(), // null = Present (in progress)
       bullets: z.array(z.string()).default([]),
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
     }),
   ),
   licenses: z.array(
@@ -45,8 +47,18 @@ const resumeSchema = z.strictObject({
       name: z.string(),
       issuer: z.string(),
       issued: monthValue.optional(),
-      featured: z.boolean().default(false), // shown in the home-page Credentials section
       expires: monthValue.optional(), // shown as "Expires …" or "Expired …" relative to build date
+      featured: z.boolean().default(false), // shown in the home-page Credentials section
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
+    }),
+  ),
+  honors: z.array(
+    z.strictObject({
+      name: z.string(),
+      issuer: z.string(),
+      issued: monthValue.optional(),
+      featured: z.boolean().default(false), // shown in the home-page Credentials section
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
     }),
   ),
   certifications: z.array(
@@ -55,14 +67,16 @@ const resumeSchema = z.strictObject({
       group: z.string().default('Other'), // category subhead; groups appear in first-seen order
       issuer: z.string().optional(),
       issued: monthValue.optional(),
-      featured: z.boolean().default(false), // shown in the home-page Credentials section
       expires: monthValue.optional(),
+      featured: z.boolean().default(false), // shown in the home-page Credentials section
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
     }),
   ),
   skills: z.array(
     z.strictObject({
       group: z.string(),
       items: z.array(z.string()).min(1),
+      print: z.boolean().default(true), // false = web only, left off the PDF / printout
     }),
   ),
 });
@@ -103,6 +117,13 @@ export function hasPassed(value: string, now: Date = new Date()): boolean {
   const year = Number(m[1]);
   const boundary = m[2] ? Date.UTC(year, Number(m[2]), 1) : Date.UTC(year + 1, 0, 1);
   return now.getTime() >= boundary;
+}
+
+/** True if any resume entry is marked `print: false`, i.e. the printout is abridged. */
+export function isAbridged(r: Resume = resume): boolean {
+  return [r.experience, r.education, r.licenses, r.honors, r.certifications, r.skills].some(
+    (list) => list.some((item) => !item.print),
+  );
 }
 
 /** Certifications bucketed by `group`, in the order each group first appears in the YAML. */

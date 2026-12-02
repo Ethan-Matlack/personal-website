@@ -41,24 +41,41 @@ education:
       - 'Relevant coursework: PLC programming (Allen-Bradley CCW), UR5e cobot programming, robot kinematics (PUMA 560 simulation), three-phase power systems, feedback control systems.'
       - 'Co-founder and President, Widener Robotics Club. Received the School of Engineering Ambassador Award for organizing a large robotics tournament as a freshman.'
 
+honors:
+  # name required; issuer, issued, featured optional
+  - name: Best Oral Presentation, Senior Capstone
+    issuer: Widener University, School of Engineering
+    issued: 2023-04
+    featured: true
+  - name: Ambassador Award
+    issuer: Widener University, School of Engineering
+    issued: 2019-04
+    featured: true
+  - name: Eagle Scout
+    issuer: Boy Scouts of America
+    issued: 2017-12
+    featured: true
+
 licenses:
-  - name: Master Electrician
-    featured: true
-    issuer: Pennsylvania, multiple municipalities
-    issued: 2023-10
+  # name required; issuer, issued, expires, featured optional
   - name: Limited Licensed Electrician
-    featured: true
     issuer: Tennessee
     issued: 2026-08
     expires: 2028-08
-  - name: Home Improvement Contractor
     featured: true
+  - name: Master Electrician
+    issuer: Pennsylvania, multiple municipalities
+    issued: 2023-10
+    featured: true
+  - name: Home Improvement Contractor
     issuer: Pennsylvania
     issued: 2021-04
     expires: 2027-05
+    featured: true
 
 certifications:
   # name required; group (subhead, shown in first-seen order), issuer, issued, expires optional
+  # Any entry in this file can take `print: false` to keep it on the web page but off the PDF.
   - name: 211 - Pennsylvania (Philadelphia) Standard Master Electrician Exam
     group: Electrical & Controls
     issuer: International Code Council
@@ -67,9 +84,9 @@ certifications:
     group: Electrical & Controls
     issuer: Tesla
   - name: Preferred Pro
-    featured: true
     group: Electrical & Controls
     issuer: Lutron Electronics
+    featured: true
   - name: LP 831 - RadioRA 3 Qualification Training
     group: Electrical & Controls
     issuer: Lutron Electronics
@@ -79,36 +96,42 @@ certifications:
     issuer: Generac
     issued: 2024-01
     expires: 2026-01
+    print: false
   - name: NFPA 70E (2021)
-    featured: true
     group: Safety
     issuer: 360training
     issued: 2023-09
-  - name: OSHA 10 Hour
     featured: true
+  - name: OSHA 10 Hour
     group: Safety
     issuer: 360training
     issued: 2023-10
+    featured: true
   - name: Fire Fighter I
     group: Emergency Services
     issuer: Bucks County Community College
     issued: 2018-08
+    print: false
   - name: Hazardous Materials Operations
     group: Emergency Services
     issuer: Pennsylvania Office of the State Fire Commissioner
     issued: 2017-11
+    print: false
   - name: Hazardous Materials Awareness
     group: Emergency Services
     issuer: Pennsylvania Office of the State Fire Commissioner
     issued: 2017-10
+    print: false
   - name: NIMS 100b, 200b, 700a & 800b
     group: Emergency Services
     issuer: FEMA
     issued: 2017-10
+    print: false
   - name: TRUST Certificate
     group: Other
     issuer: Federal Aviation Administration
     issued: 2023-04
+    print: false
 
 skills:
   - group: Controls & Automation

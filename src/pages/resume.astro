@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DateRange from '../components/DateRange.astro';
 import CredentialList from '../components/CredentialList.astro';
-import { resume } from '../lib/resume';
+import { resume, isAbridged } from '../lib/resume';
 import CertificationGroups from '../components/CertificationGroups.astro';
 import { site } from '../data/site';
 
-const { basics, highlights, experience, education, licenses, skills } = resume;
+const { basics, highlights, experience, education, honors, licenses, certifications, skills } =
+  resume;
 const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
@@ -20,9 +21,12 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
         <h1>{basics.name}</h1>
         <p class="headline">{basics.headline}</p>
         <ul class="contact" role="list">
-          <li>{site.location}</li>
+          <li class="screen-only">{site.location}</li>
           <li>
             <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li class="print-only">
+            <a href={site.url}>{display(site.url)}</a>
           </li>
           <li>
             <a href={site.socials.linkedin} target="_blank" rel="me noopener">
@@ -38,9 +42,9 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
               <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
-          <li class="print-only">{display(site.url)}</li>
         </ul>
       </div>
+      <p class="print-only print-location">{site.location}</p>
       <div class="actions no-print">
         <a class="text-button" data-primary href="/ethan-matlack-resume.pdf" download>
           Download PDF{' '}
@@ -68,13 +72,16 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
       </div>
     </section>
 
-    <section class="block" aria-labelledby="r-experience">
+    <section
+      class:list={['block', { 'no-print': experience.every((x) => !x.print) }]}
+      aria-labelledby="r-experience"
+    >
       <h2 id="r-experience" class="label">
         Experience
       </h2>
       <div class="content">
         {experience.map((job) => (
-          <article class="entry">
+          <article class:list={['entry', { 'no-print': !job.print }]}>
             <header class="entry-head">
               <h3>
                 {job.role}
@@ -95,13 +102,16 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
       </div>
     </section>
 
-    <section class="block" aria-labelledby="r-education">
+    <section
+      class:list={['block', { 'no-print': education.every((x) => !x.print) }]}
+      aria-labelledby="r-education"
+    >
       <h2 id="r-education" class="label">
         Education
       </h2>
       <div class="content">
         {education.map((e) => (
-          <article class="entry">
+          <article class:list={['entry', { 'no-print': !e.print }]}>
             <header class="entry-head">
               <h3>
                 {e.degree}
@@ -123,7 +133,10 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
       </div>
     </section>
 
-    <section class="block" aria-labelledby="r-licenses">
+    <section
+      class:list={['block', { 'no-print': licenses.every((x) => !x.print) }]}
+      aria-labelledby="r-licenses"
+    >
       <h2 id="r-licenses" class="label">
         Licenses
       </h2>
@@ -132,7 +145,22 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
       </div>
     </section>
 
-    <section class="block" aria-labelledby="r-certs">
+    <section
+      class:list={['block', { 'no-print': honors.every((x) => !x.print) }]}
+      aria-labelledby="r-honors"
+    >
+      <h2 id="r-honors" class="label">
+        Honors & Awards
+      </h2>
+      <div class="content">
+        <CredentialList items={honors} label="Honors & Awards" />
+      </div>
+    </section>
+
+    <section
+      class:list={['block', { 'no-print': certifications.every((x) => !x.print) }]}
+      aria-labelledby="r-certs"
+    >
       <h2 id="r-certs" class="label">
         Certifications
       </h2>
@@ -141,14 +169,17 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
       </div>
     </section>
 
-    <section class="block" aria-labelledby="r-skills">
+    <section
+      class:list={['block', { 'no-print': skills.every((x) => !x.print) }]}
+      aria-labelledby="r-skills"
+    >
       <h2 id="r-skills" class="label">
         Skills
       </h2>
       <div class="content">
         <div class="skills">
           {skills.map((s) => (
-            <div class="skill-group">
+            <div class:list={['skill-group', { 'no-print': !s.print }]}>
               <h3 class="group-head">{s.group}</h3>
               <ul class="chips skill-chips" role="list">
                 {s.items.map((item) => (
@@ -160,6 +191,12 @@ const display = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/
         </div>
       </div>
     </section>
+
+    {isAbridged() && (
+      <p class="abridged print-only">
+        Abridged for print. Full resume at {display(site.url)}/resume
+      </p>
+    )}
   </article>
 </BaseLayout>
 
