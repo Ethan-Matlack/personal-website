@@ -37,38 +37,38 @@ const jsonLd = {
 >
   <div class="wrap">
     <section class:list={['hero', { 'has-portrait': portrait }]} aria-labelledby="hero-name">
-      <div class="hero-text">
-        <p class="label loc">
-          <span class="lamp" aria-hidden="true"></span>
-          {site.location}
-        </p>
-        <h1 id="hero-name">{site.name}</h1>
-        <p class="headline">{site.headline}</p>
-        <p class="actions">
-          <a class="text-button" data-primary href="/resume/">
-            View resume{' '}
-            <span class="arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-          <a class="text-button" href="/projects/">
-            See projects{' '}
-            <span class="arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-        </p>
-      </div>
+      <p class="label loc">
+        <span class="lamp" aria-hidden="true"></span>
+        {site.location}
+      </p>
+      <h1 id="hero-name">{site.name}</h1>
+      <p class="headline">{site.headline}</p>
+      <p class="actions">
+        <a class="text-button" data-primary href="/resume/">
+          View resume{' '}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+        <a class="text-button" href="/projects/">
+          See projects{' '}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </p>
       {portrait && (
-        <Image
-          src={portrait}
-          alt={`Portrait of ${site.name}`}
-          widths={[320, 640]}
-          sizes="(min-width: 60rem) 20rem, 60vw"
-          class="portrait"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <div class="portrait-box">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            widths={[320, 640]}
+            sizes="(min-width: 52rem) 16rem, 26vw"
+            class="portrait"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
       )}
     </section>
 
@@ -139,42 +139,97 @@ const jsonLd = {
 <style>
   .hero {
     display: grid;
-    gap: var(--space-l);
-    align-items: end;
+    column-gap: var(--space-m);
     padding-block: var(--space-2xl) var(--space-xl);
+  }
+  /*
+   * Portrait bounds: its top never rises above the top of the location, and
+   * its bottom never drops below the bottom of the buttons (phones: the name).
+   * Inside that box it keeps its 4:5 shape, sized by whichever runs out first,
+   * the column width or the box height, and sits at the top.
+   */
+  /* Phones: portrait beside the location + name (always two lines, so the
+     portrait gets a consistent height); headline and buttons run full width
+     below. The portrait column gives way before the name would overflow. */
+  .hero.has-portrait {
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, min(28vw, 8rem));
+    grid-template-areas:
+      'loc      portrait'
+      'name     portrait'
+      'headline headline'
+      'actions  actions';
+  }
+  .hero.has-portrait h1 {
+    width: min-content;
+  }
+  /* Tablet and up: portrait beside everything. Name and headline stay on one
+     line; the portrait column gives way first. */
+  @media (min-width: 41rem) {
+    .hero.has-portrait {
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, min(22vw, 14rem));
+      grid-template-areas:
+        'loc      portrait'
+        'name     portrait'
+        'headline portrait'
+        'actions  portrait';
+    }
+    .hero.has-portrait h1 {
+      width: auto;
+    }
+    .hero.has-portrait :is(h1, .headline) {
+      white-space: nowrap;
+    }
   }
   @media (min-width: 52rem) {
     .hero.has-portrait {
-      grid-template-columns: 1fr minmax(12rem, 20rem);
+      column-gap: var(--space-l);
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, 20rem);
     }
   }
   .loc {
+    grid-area: loc;
     display: flex;
     align-items: center;
     gap: 0.65rem;
+    margin-bottom: var(--space-s);
   }
   h1 {
+    grid-area: name;
     font-size: var(--step-hero);
     font-weight: 650;
     letter-spacing: -0.045em;
     line-height: 0.95;
-    margin-block: var(--space-s) var(--space-m);
   }
   .headline {
+    grid-area: headline;
+    margin-top: var(--space-m);
     font-size: var(--step-2);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.2;
   }
   .actions {
+    grid-area: actions;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
     margin-top: var(--space-l);
   }
+  /* contain: size keeps the image from stretching the rows: the box takes
+     exactly the height the text gives it, and the image fits inside. */
+  .portrait-box {
+    grid-area: portrait;
+    contain: size;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
   .portrait {
-    width: 100%;
-    max-width: 20rem;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: var(--radius);
